@@ -17,10 +17,10 @@ const madridDate = new Intl.DateTimeFormat("es-ES", {
   day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
 });
 const dryRun = process.argv.includes("--dry-run");
-const apiKey = process.env.ONESIGNAL_API_KEY;
+const apiKey = process.env.ONESIGNAL_REST_API_KEY;
 
 if (!dryRun && (!/^[\da-f-]{36}$/i.test(appId) || !apiKey)) {
-  throw new Error("Configura el App ID y el secreto ONESIGNAL_API_KEY.");
+  throw new Error("Configura el App ID y el secreto ONESIGNAL_REST_API_KEY.");
 }
 
 const now = Date.now();
@@ -76,3 +76,4 @@ for (let day = 1; day <= 24; day++) {
   }
   console.log(`Día ${day} programado para ${midnight.toISOString()} · ${result.id}`);
 }
+
