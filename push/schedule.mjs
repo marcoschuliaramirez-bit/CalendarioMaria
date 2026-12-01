@@ -10,7 +10,8 @@ const configuredGifts = new Map(
 );
 const previews = new Map([
   [1, "Doce canciones para cuando nos echemos de menos."],
-  [2, "Un recuerdo de lo bonito que es elegirnos."]
+  [2, "Un recuerdo de lo bonito que es elegirnos."],
+  [3, "Hoy tenemos un menú muy especial… ❤️"]
 ]);
 const madridDate = new Intl.DateTimeFormat("es-ES", {
   timeZone: "Europe/Madrid", year: "numeric", month: "numeric",
@@ -23,8 +24,13 @@ if (!dryRun && (!/^[\da-f-]{36}$/i.test(appId) || !apiKey)) {
   throw new Error("Configura el App ID y el secreto ONESIGNAL_REST_API_KEY.");
 }
 
+const requestedDay = process.env.ADVENT_DAY;
+if (requestedDay && !/^(?:[1-9]|1\d|2[0-4])$/.test(requestedDay)) {
+  throw new Error("Indica un día entre el 1 y el 24.");
+}
 const now = Date.now();
 for (let day = 1; day <= 24; day++) {
+  if (requestedDay && day !== Number(requestedDay)) continue;
   // December 2026 in Madrid is UTC+1.
   const midnight = new Date(Date.UTC(2026, 11, day) - 3_600_000);
   const local = Object.fromEntries(madridDate.formatToParts(midnight).map(({ type, value }) => [type, value]));
@@ -39,12 +45,16 @@ for (let day = 1; day <= 24; day++) {
     ? previews.get(day)
     : day === 2 && title === "Sernos"
       ? previews.get(day)
+      : day === 3 && title === "El menú de hoy: yo" ? previews.get(day)
       : title ? `El recuerdo de hoy: ${title}.` : "Abre la casilla de hoy en Adviento juntos.";
   if (dryRun) {
     console.log(midnight.toISOString(), url.href, contents);
     continue;
   }
-  if (+midnight <= now || +midnight - now > 30 * 86_400_000) continue;
+  if (+midnight <= now || +midnight - now > 30 * 86_400_000) {
+    if (requestedDay) throw new Error("La medianoche del día elegido queda fuera del plazo de programación.");
+    continue;
+  }
 
   // A stable RFC 9562 UUID keeps repeat runs from creating duplicate sends.
   const hash = createHash("sha256").update(`${calendar.href}:${appId}:${day}`).digest();
