@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestras estadísticas</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171321;color:#fff;font:1rem system-ui,sans-serif}
+main{width:min(100%,850px);min-height:100svh;margin:auto;padding:8px 12px 12px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+a{color:inherit}
+figure{margin:0;min-height:0;display:grid;place-items:center}
+img{display:block;max-width:100%;height:auto;max-height:calc(100svh - 120px);object-fit:contain;touch-action:pan-y}
+button{color:inherit;background:#322849;border:1px solid #9487ab;border-radius:8px;padding:0 12px;min-height:44px;font:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+output{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<header><a id="back" href="../index.html?dia=9">Volver al calendario</a><a href="MyM_Wrapped_v2.pptx" download>PowerPoint</a></header>
+<figure><img id="slide" src="01.webp" alt="Diapositiva 1 de 20" draggable="false"></figure>
+<nav aria-label="Diapositivas">
+<button id="previous" type="button" disabled>‹ Anterior</button>
+<output id="position" aria-live="polite">1 / 20</output>
+<button id="next" type="button">Siguiente ›</button>
+</nav>
+</main>
+<script>
+const slide = document.getElementById('slide');
+const position = document.getElementById('position');
+const previous = document.getElementById('previous');
+const next = document.getElementById('next');
+const total = 20;
+let current = 1;
+let touchStart;
+const fileFor = number => String(number).padStart(2, '0') + '.webp';
+
+function move(step) {
+  const target = current + step;
+  if (target < 1 || target > total) return;
+  current = target;
+  slide.src = fileFor(current);
+  slide.alt = 'Diapositiva ' + current + ' de ' + total;
+  position.value = current + ' / ' + total;
+  previous.disabled = current === 1;
+  next.disabled = current === total;
+}
+previous.addEventListener('click', () => move(-1));
+next.addEventListener('click', () => move(1));
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') move(-1);
+  if (event.key === 'ArrowRight') move(1);
+});
+slide.addEventListener('touchstart', event => {
+  touchStart = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+slide.addEventListener('touchend', event => {
+  if (!touchStart) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - touchStart.clientX;
+  const dy = end.clientY - touchStart.clientY;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
+  touchStart = null;
+}, {passive:true});
+if (new URLSearchParams(location.search).get('desde') === 'prueba') {
+  document.getElementById('back').href = '../prueba.html?dia=9';
+}
+</script>
+</body>
+</html>
