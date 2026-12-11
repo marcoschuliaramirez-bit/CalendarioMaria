@@ -10,8 +10,8 @@ export const wrap=(v,min,max)=>min+((v-min)%(max-min)+(max-min))%(max-min);
 export function setup(){
   const $=id=>document.getElementById(id);
   const scene=new T.Scene();
-  scene.background=new T.Color(0xc9a69c);
-  scene.fog=new T.Fog(0xc9a69c,25,60);
+  scene.background=new T.Color(0xbadff6);
+  scene.fog=new T.Fog(0xbadff6,25,60);
   const camera=new T.PerspectiveCamera(39,1,.1,85);
   const renderer=new T.WebGLRenderer({antialias:devicePixelRatio<2});
   renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));
@@ -31,18 +31,18 @@ export function setup(){
   const traffic=[];
   for(let row=-2;row<=finishRow+8;row++){
     const z=-row*step, live=trafficRows.includes(row), rail=trainRows.includes(row);
-    box(scene,17,.21,step+.01,live?rail?0x68556c:0x575369:row>=finishRow?0xa57483:0x73968a,0,-.13,z);
+    box(scene,17,.21,step+.01,live?rail?0x789ebc:0x65819e:row>=finishRow?0xa7cce7:0xcceafa,0,-.13,z);
     if(live){
       if(rail){
-        for(const shift of [-.42,.42])box(scene,17,.07,.07,0xd4bac0,0,.03,z+shift);
-        for(let x=-8;x<=8;x+=.55)box(scene,.13,.06,1.12,0x784c50,x,0,z);
-      }else for(let x=-8;x<=8;x+=1.2)box(scene,.53,.013,.049,0xf5bd91,x,-.016,z+.72);
+        for(const shift of [-.42,.42])box(scene,17,.07,.07,0xe4f6ff,0,.03,z+shift);
+        for(let x=-8;x<=8;x+=.55)box(scene,.13,.06,1.12,0x436d91,x,0,z);
+      }else for(let x=-8;x<=8;x+=1.2)box(scene,.53,.013,.049,0xe2f5ff,x,-.016,z+.72);
       const dir=row%2?1:-1, speed=(rail?4.7:2.1)+row*.06;
       for(let n=0;n<(rail?2:3);n++){
         const car=group(scene,0,0,z), len=rail?4.35:1.84;
-        const hue=[0x347e8f,0xaa726f,0xa05d85,0xd5ac70][(n+row)%4];
+        const hue=[0x88c8f2,0xd3efff,0x437cae,0x9bd5f7][(n+row)%4];
         box(car,len,.56,.99,hue,0,.43,0);
-        box(car,len*(rail?.96:.61),.38,.83,rail?0xeed4b9:hue,-.06,.83,0);
+        box(car,len*(rail?.96:.61),.38,.83,rail?0xd3efff:hue,-.06,.83,0);
         for(let j=0;j<(rail?5:2);j++)box(car,rail?.44:.37,.19,.855,blue,(j-(rail?2:.5))*(rail?.72:.48),.87,0);
         for(const offset of [-1,1]){
           const wheels=round(car,.16,0x39374c,offset*len*.31,.18,.43);wheels.scale.z=.45;
@@ -54,7 +54,7 @@ export function setup(){
       for(const side of [-1,1]){
         const x=side*6.7;
         box(scene,.18,.9,.18,0x76505b,x,.44,z);
-        const crown=round(scene,.56,row%2?0x54897d:0x82a994,x,1.05,z);
+        const crown=round(scene,.56,row%2?0x5591b6:0x8bc4e2,x,1.05,z);
         crown.scale.y=1.28;
         if(row%3===0){box(scene,.08,1.58,.08,blue,side*5.7,.78,z);round(scene,.15,gold,side*5.7,1.6,z);}
       }
@@ -62,7 +62,7 @@ export function setup(){
   }
   for(const side of [-1,1])for(let n=0;n<10;n++){
     const z=4-n*4.8,x=side*(9+n%2),h=2.3+(n*7%5)*.8;
-    box(scene,2.7,h,3.8,[0x816484,0xe89c86,0x587a8c][n%3],x,h/2,z);
+    box(scene,2.7,h,3.8,[0x6a9dc1,0x9bcce8,0x527fa5][n%3],x,h/2,z);
     box(scene,2.9,.18,3.94,blue,x,h,z);
     for(let i=1;i<h;i+=.83)for(const d of [-1,0,1])box(scene,.055,.29,.43,0xffd698,x-side*1.36,i,z+d*.85);
   }
@@ -99,7 +99,7 @@ export function setup(){
   let fromX=0,fromZ=0,gesture;
   const panel=$('panel'),action=$('action');
   function reset(){
-    col=row=seconds=hop=ride=0;mode='play';person.position.set(0,0,0);person.visible=true;person.rotation.y=0;key.visible=false;key.position.set(0,1.25,townKeyZ);journey.scenery.visible=false;scene.background.set(0xc9a69c);scene.fog.color.set(0xc9a69c);scene.fog.far=60;train.position.x=0;panel.hidden=true;
+    col=row=seconds=hop=ride=0;mode='play';person.position.set(0,0,0);person.visible=true;person.rotation.y=0;key.visible=false;key.position.set(0,1.25,townKeyZ);journey.scenery.visible=false;scene.background.set(0xbadff6);scene.fog.color.set(0xbadff6);scene.fog.far=60;train.position.x=0;panel.hidden=true;
     $('progress').value=0;$('status').textContent='Cruza hacia el andén';
   }
   function move(direction){
