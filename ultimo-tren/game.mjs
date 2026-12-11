@@ -28,6 +28,49 @@ export function setup(){
   const round=(p,r,c,x,y,z)=>mesh(p,new T.SphereGeometry(r,12,8),c,x,y,z);
   const group=(p,x=0,y=0,z=0)=>{const a=new T.Group();a.position.set(x,y,z);p.add(a);return a;};
   const gold=0xd5ac70, rose=0x995554, blue=0x142137, peach=0xf1dfc0;
+  const badgeCanvas = document.createElement('canvas');
+  badgeCanvas.width = badgeCanvas.height = 64;
+  const badgeInk = badgeCanvas.getContext('2d');
+  badgeInk.fillStyle = '#eceef2';
+  badgeInk.beginPath(); badgeInk.arc(32,32,29,0,Math.PI*2); badgeInk.fill();
+  badgeInk.fillStyle = '#29364a';
+  badgeInk.beginPath(); badgeInk.arc(32,32,24,0,Math.PI*2); badgeInk.fill();
+  badgeInk.fillStyle = '#fff';
+  badgeInk.font = 'bold 25px sans-serif'; badgeInk.textAlign = 'center';
+  badgeInk.fillText('V',32,29); badgeInk.fillText('W',32,47);
+  const badgeMap = new T.CanvasTexture(badgeCanvas);
+  badgeMap.colorSpace = T.SRGBColorSpace;
+  const badgeMaterial = new T.MeshBasicMaterial({map:badgeMap,transparent:true});
+  const badgeGeometry = new T.PlaneGeometry(.14,.14);
+  function hatchback(car, direction, shade) {
+    const red = [0xbe2838,0xda3444,0xa52232][shade%3];
+    box(car,1.84,.42,.96,red,0,.40,0);
+    box(car,1.82,.14,.97,0x76212b,0,.24,0);
+    const cabin = new T.Shape();
+    cabin.moveTo(-.70,.57); cabin.lineTo(-.51,.94);
+    cabin.lineTo(.22,.94); cabin.lineTo(.56,.57); cabin.closePath();
+    const geometry = new T.ExtrudeGeometry(cabin,{depth:.75,bevelEnabled:false});
+    geometry.translate(0,0,-.375);
+    mesh(car,geometry,0x263e57,0,0,0);
+    box(car,.76,.045,.79,red,-.14,.951,0);
+    for(const side of [-1,1]){
+      box(car,.045,.28,.044,red,-.13,.77,side*.389);
+      box(car,1.56,.045,.036,0xe37277,0,.59,side*.49);
+      box(car,.11,.11,.14,red,.39,.69,side*.45);
+      box(car,.045,.105,.18,0xffefd0,.92,.50,side*.33);
+      box(car,.045,.115,.20,0xff5264,-.92,.49,side*.33);
+      for(const axle of [-.57,.57]){
+        const tire=round(car,.16,0x22242d,axle,.18,side*.447); tire.scale.z=.48;
+        const hub=round(car,.071,0xadb4bc,axle,.18,side*.514); hub.scale.z=.18;
+      }
+    }
+    for(const end of [-1,1]){
+      box(car,.025,.095,.46,0x242631,end*.934,.37,0);
+      const badge=new T.Mesh(badgeGeometry,badgeMaterial);
+      badge.position.set(end*.955,.54,0);badge.rotation.y=end*Math.PI/2;car.add(badge);
+    }
+    car.rotation.y=direction<0?Math.PI:0;
+  }
   const traffic=[];
   for(let row=-2;row<=finishRow+8;row++){
     const z=-row*step, live=trafficRows.includes(row), rail=trainRows.includes(row);
@@ -40,14 +83,16 @@ export function setup(){
       const dir=row%2?1:-1, speed=(rail?4.7:2.1)+row*.06;
       for(let n=0;n<(rail?2:3);n++){
         const car=group(scene,0,0,z), len=rail?4.35:1.84;
-        const hue=[0x88c8f2,0xd3efff,0x437cae,0x9bd5f7][(n+row)%4];
-        box(car,len,.56,.99,hue,0,.43,0);
-        box(car,len*(rail?.96:.61),.38,.83,rail?0xd3efff:hue,-.06,.83,0);
-        for(let j=0;j<(rail?5:2);j++)box(car,rail?.44:.37,.19,.855,blue,(j-(rail?2:.5))*(rail?.72:.48),.87,0);
-        for(const offset of [-1,1]){
-          const wheels=round(car,.16,0x39374c,offset*len*.31,.18,.43);wheels.scale.z=.45;
-          box(car,.065,.13,.15,gold,dir*(len/2+.025),.49,offset*.32);
-        }
+        if (rail) {
+          const hue=[0x88c8f2,0xd3efff,0x437cae,0x9bd5f7][(n+row)%4];
+          box(car,len,.56,.99,hue,0,.43,0);
+          box(car,len*.96,.38,.83,0xd3efff,-.06,.83,0);
+          for(let j=0;j<5;j++)box(car,.44,.19,.855,blue,(j-2)*.72,.87,0);
+          for(const offset of [-1,1]){
+            const wheel=round(car,.16,0x39374c,offset*len*.31,.18,.43);wheel.scale.z=.45;
+            box(car,.065,.13,.15,gold,dir*(len/2+.025),.49,offset*.32);
+          }
+        } else hatchback(car,dir,n+row);
         traffic.push({car,row,dir,speed,len,offset:(n+.32)*22/(rail?2:3)});
       }
     }else{
@@ -78,16 +123,30 @@ export function setup(){
   const journey=landscape(T,scene,train);
   const townKeyZ=-(finishRow+3)*step;
   const person=group(scene);
-  const torso=round(person,.30,rose,0,.70,0);torso.scale.set(1,1.18,.74);
-  const head=round(person,.22,0xd89676,0,1.17,0);
-  round(person,.226,0x3b293e,0,1.24,.043).scale.set(1,.80,1.04);
-  round(person,.10,0x3b293e,0,1.24,.225);
-  const bag=round(person,.22,gold,0,.71,.18);bag.scale.set(.9,1.2,.53);
+  const skin=0xd49b7b, dress=0x202c48, hair=0x78503d;
+  const torso=round(person,.25,dress,0,.79,0);torso.scale.set(.93,1.30,.72);
+  mesh(person,new T.CylinderGeometry(.164,.34,.64,16),dress,0,.39,0);
+  mesh(person,new T.CylinderGeometry(.087,.097,.14,12),skin,0,1.03,0);
+  const head=round(person,.223,skin,0,1.25,-.025);
+  head.scale.set(.88,1.13,.90);
+  const hairCap=round(person,.232,hair,0,1.34,.039);hairCap.scale.set(1,.79,1);
+  const nose=round(person,.048,skin,0,1.24,-.219);nose.scale.set(.75,.88,1);
+  const smileCurve=new T.QuadraticBezierCurve3(new T.Vector3(-.052,1.182,-.205),new T.Vector3(0,1.153,-.215),new T.Vector3(.052,1.182,-.205));
+  mesh(person,new T.TubeGeometry(smileCurve,8,.009,5,false),0x743c41,0,0,0);
+  box(person,.045,.019,.018,0x242334,0,1.30,-.222);
   for(const side of [-1,1]){
-    round(person,.113,blue,side*.13,.26,0).scale.y=1.6;
-    round(person,.112,0xffe6c6,side*.13,.12,-.045).scale.z=1.35;
-    round(person,.099,rose,side*.29,.65,0).scale.y=1.68;
+    for(let i=0;i<5;i++){
+      const curl=round(person,.105-i*.006,i%2?0x986a4c:hair,side*(.161+Math.sin(i*1.35)*.040),1.31-i*.073,.075+i*.021);
+      curl.scale.set(.86,1.12,.91);
+    }
+    const lens=mesh(person,new T.TorusGeometry(.070,.010,7,18),0x242334,side*.087,1.30,-.205);
+    lens.scale.x=1.12;
+    round(person,.018,0x352a2a,side*.084,1.30,-.212);
+    const sleeve=round(person,.13,dress,side*.213,.84,.005);sleeve.scale.set(1,1.14,.96);
+    const arm=round(person,.071,skin,side*.257,.64,.012);arm.scale.set(.78,1.9,.78);arm.rotation.z=side*.16;
+    round(person,.072,0x181b29,side*.108,.09,-.077).scale.z=1.50;
   }
+  round(person,.035,0xd5ac70,-.267,.54,-.045);
   const key=group(scene,0,1.25,-21*step);key.visible=false;
   mesh(key,new T.TorusGeometry(.36,.09,10,24),gold,0,.43,0);
   box(key,.13,.9,.13,gold,0,-.16,0);
@@ -181,7 +240,7 @@ export function setup(){
     const dx=event.clientX-gesture[0],dy=event.clientY-gesture[1];gesture=null;
     move(Math.max(Math.abs(dx),Math.abs(dy))<20?'up':Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy<0?'up':'down');
   });
-  window.addEventListener('pagehide',event=>{if(event.persisted)return;cancelAnimationFrame(frame);scene.traverse(o=>o.geometry?.dispose());materials.forEach(m=>m.dispose());renderer.dispose();});
+  window.addEventListener('pagehide',event=>{if(event.persisted)return;cancelAnimationFrame(frame);scene.traverse(o=>o.geometry?.dispose());materials.forEach(m=>m.dispose());badgeMap.dispose();badgeMaterial.dispose();renderer.dispose();});
   action.disabled=false;action.textContent='Jugar';action.onclick=reset;
   frame=requestAnimationFrame(tick);
 }

@@ -11,7 +11,7 @@
 <article id="panel"><div class="card"><h1 id="title">El último tren</h1><p id="message">Cruza calles y vías hasta el andén. Desliza, toca el suelo para avanzar o usa las flechas. El tren te espera al otro lado.</p><button id="action" disabled>Cargando…</button></div></article>
 <script type="module">
 const action=document.querySelector('#action');
-try{ const game=await import('./game.mjs?v=cruce-azul'); game.setup(); }
+try{ const game=await import('./game.mjs?v=personaje-polo'); game.setup(); }
 catch(error){document.querySelector('#message').textContent='No se pudo cargar el juego 3D.';action.disabled=false;action.textContent='Recargar';action.onclick=()=>location.reload();console.error(error);}
 </script>
 </html>
