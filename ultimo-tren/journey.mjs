@@ -34,8 +34,11 @@ export function landscape(T, scene, train) {
   box(engine, 1.18, .13, 1.24, 0x23252e, .88, 1.72, 0);
   box(engine, 3.04, .20, 1.17, colors.navy, .01, .41, 0);
   meshEngineCylinder(.15, .55, 0x22232c, -.88, 1.69, 0);
+  box(engine,.15,.25,1.12,0x793738,-1.56,.43,0);
   const lamp=add(engine,'sphere',[.19,12,8],colors.gold,-1.56,1.18,0,.95);
   lamp.scale.x=.55;
+  const lampRim=meshEngineCylinder(.23,.095,0xcba363,-1.51,1.18,0);
+  lampRim.rotation.z=Math.PI/2;
   for(const x of [-.99,-.22,.55])for(const side of [-1,1]){
     const wheel=meshEngineCylinder(.32,.13,0x292f3e,x,.35,.55*side);
     wheel.rotation.x=Math.PI/2;
