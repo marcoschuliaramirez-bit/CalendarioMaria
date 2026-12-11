@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Corre, bby, corre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#173248;color:#fff4db;font:600 16px system-ui;overflow:hidden}canvas{position:fixed;inset:0;touch-action:none}header{position:fixed;inset:max(12px,env(safe-area-inset-top)) 14px auto;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;z-index:1}button,a{font:inherit;border:1px solid #e8c776;border-radius:12px;background:#17283f;color:#fff1cf;padding:10px 14px;text-decoration:none;cursor:pointer}progress{width:100%;accent-color:#ffc653}#info{text-align:center;background:#142639d9;border-radius:14px;padding:7px}article{position:fixed;z-index:2;inset:0;display:grid;place-items:center;padding:20px;background:#101d3777}article[hidden]{display:none}.card{width:min(100%,440px);padding:28px;background:#f1dfc0;color:#3b302b;border:1px solid #d5ac70;border-radius:20px;text-align:center;font-family:Georgia,serif;box-shadow:0 12px 70px #0007}h1{font-size:clamp(28px,8vw,52px);margin:0 0 12px}p{line-height:1.55}.card a,.card button{display:inline-block;margin:4px} 
+</style>
+<header><a href="../prueba.html?dia=12" aria-label="Salir al calendario">Salir</a><div id="info"><progress max="1" value="0" aria-label="Progreso"></progress><span id="score">0 monedas · 3 intentos</span></div><button id="mute" aria-label="Silenciar" aria-pressed="false">♫</button></header>
+<article id="panel"><div class="card"><h1 id="title">Corre, bby, corre.</h1><p id="message">Desliza o usa las flechas. Cambia de vía, salta las vallas y deslízate bajo las señales. La llave te espera al final.</p><button id="start" disabled>Cargando…</button><a id="back" href="../prueba.html?dia=12" hidden>Volver al calendario</a></div></article>
+<script type="module">
+const start=document.querySelector('#start');
+try{const {setup}=await import('./game.mjs');setup();}catch(e){document.querySelector('#message').textContent='No se pudo abrir el juego 3D. Comprueba la conexión y vuelve a cargar.'; start.textContent='Recargar'; start.disabled=false; start.onclick=()=>location.reload(); console.error(e);}
+</script>
+</html>
