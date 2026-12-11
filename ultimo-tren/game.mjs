@@ -69,11 +69,11 @@ export function setup(){
   const stop=group(scene,0,0,-finishRow*step);
   for(let x=-6;x<=6;x+=.55)box(stop,.28,.04,.11,gold,x,0,.55);
   const train=group(scene,0,0,-(finishRow+1.5)*step);
-  box(train,8.5,1.66,1.36,0x142137,0,.94,0);
-  box(train,8.4,.15,1.42,0x9bd5f7,0,1.82,0);
-  box(train,8.5,.15,1.4,0x9bd5f7,0,.7,0);
+  box(train,8.5,1.66,1.36,0xd3efff,0,.94,0);
+  box(train,8.4,.15,1.42,0x8bcaf3,0,1.82,0);
+  box(train,8.5,.15,1.4,0x8bcaf3,0,.7,0);
   for(const x of [-3.3,-2.16,-1.07,1.07,2.16,3.3])box(train,.68,.38,.07,0xf2c57d,x,1.23,.7);
-  const doors=[-1,1].map(side=>box(train,.45,1.27,.09,0x244769,side*.23,.78,.738));
+  const doors=[-1,1].map(side=>box(train,.45,1.27,.09,0x8bcaf3,side*.23,.78,.738));
   for(const x of [-3.95,3.95])box(train,.18,.17,.08,gold,x,.54,.73);
   const journey=landscape(T,scene,train);
   const townKeyZ=-(finishRow+3)*step;
