@@ -1,5 +1,7 @@
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
 
+import { DURATION, landscape } from './journey.mjs';
+
 export const finishRow=18;
 export const step=1.6;
 export const trafficRows=[1,2,4,5,7,9,10,12,13,15,16];
@@ -8,14 +10,14 @@ export const wrap=(v,min,max)=>min+((v-min)%(max-min)+(max-min))%(max-min);
 export function setup(){
   const $=id=>document.getElementById(id);
   const scene=new T.Scene();
-  scene.background=new T.Color(0xffaf92);
-  scene.fog=new T.Fog(0xffaf92,25,60);
+  scene.background=new T.Color(0xc9a69c);
+  scene.fog=new T.Fog(0xc9a69c,25,60);
   const camera=new T.PerspectiveCamera(39,1,.1,85);
   const renderer=new T.WebGLRenderer({antialias:devicePixelRatio<2});
   renderer.setPixelRatio(Math.min(1.6,devicePixelRatio));
   document.body.prepend(renderer.domElement);
-  scene.add(new T.HemisphereLight(0xffecdf,0x646088,2.4));
-  const sun=new T.DirectionalLight(0xffddaa,2.1);
+  scene.add(new T.HemisphereLight(0xf1dfc0,0x646088,2.4));
+  const sun=new T.DirectionalLight(0xd5ac70,2.1);
   sun.position.set(-5,12,4);scene.add(sun);
   const materials=new Map();
   function mesh(parent,geometry,color,x,y,z){
@@ -25,7 +27,7 @@ export function setup(){
   const box=(p,w,h,d,c,x,y,z)=>mesh(p,new T.BoxGeometry(w,h,d),c,x,y,z);
   const round=(p,r,c,x,y,z)=>mesh(p,new T.SphereGeometry(r,12,8),c,x,y,z);
   const group=(p,x=0,y=0,z=0)=>{const a=new T.Group();a.position.set(x,y,z);p.add(a);return a;};
-  const gold=0xffc653, rose=0xd23564, blue=0x293d62, peach=0xffb98f;
+  const gold=0xd5ac70, rose=0x995554, blue=0x142137, peach=0xf1dfc0;
   const traffic=[];
   for(let row=-2;row<=finishRow+8;row++){
     const z=-row*step, live=trafficRows.includes(row), rail=trainRows.includes(row);
@@ -38,7 +40,7 @@ export function setup(){
       const dir=row%2?1:-1, speed=(rail?4.7:2.1)+row*.06;
       for(let n=0;n<(rail?2:3);n++){
         const car=group(scene,0,0,z), len=rail?4.35:1.84;
-        const hue=[0x347e8f,0xea8595,0xa05d85,0xf5ab77][(n+row)%4];
+        const hue=[0x347e8f,0xaa726f,0xa05d85,0xd5ac70][(n+row)%4];
         box(car,len,.56,.99,hue,0,.43,0);
         box(car,len*(rail?.96:.61),.38,.83,rail?0xeed4b9:hue,-.06,.83,0);
         for(let j=0;j<(rail?5:2);j++)box(car,rail?.44:.37,.19,.855,blue,(j-(rail?2:.5))*(rail?.72:.48),.87,0);
@@ -67,12 +69,14 @@ export function setup(){
   const stop=group(scene,0,0,-finishRow*step);
   for(let x=-6;x<=6;x+=.55)box(stop,.28,.04,.11,gold,x,0,.55);
   const train=group(scene,0,0,-19.5*step);
-  box(train,8.5,1.66,1.36,0x398698,0,.94,0);
+  box(train,8.5,1.66,1.36,0x314763,0,.94,0);
   box(train,8.4,.15,1.42,0xf4c59c,0,1.82,0);
   box(train,8.5,.15,1.4,0xeeb26c,0,.7,0);
   for(const x of [-3.3,-2.16,-1.07,1.07,2.16,3.3])box(train,.68,.38,.07,blue,x,1.23,.7);
   const doors=[-1,1].map(side=>box(train,.45,1.27,.09,0x2a4666,side*.23,.78,.738));
   for(const x of [-3.95,3.95])box(train,.18,.17,.08,gold,x,.54,.73);
+  const journey=landscape(T,scene,train);
+  const townKeyZ=-21*step;
   const person=group(scene);
   const torso=round(person,.30,rose,0,.70,0);torso.scale.set(1,1.18,.74);
   const head=round(person,.22,0xd89676,0,1.17,0);
@@ -95,7 +99,7 @@ export function setup(){
   let fromX=0,fromZ=0,gesture;
   const panel=$('panel'),action=$('action');
   function reset(){
-    col=row=seconds=hop=ride=0;mode='play';person.position.set(0,0,0);person.visible=true;person.rotation.y=0;key.visible=false;train.position.x=0;panel.hidden=true;
+    col=row=seconds=hop=ride=0;mode='play';person.position.set(0,0,0);person.visible=true;person.rotation.y=0;key.visible=false;key.position.set(0,1.25,townKeyZ);journey.scenery.visible=false;scene.background.set(0xc9a69c);scene.fog.color.set(0xc9a69c);scene.fog.far=60;train.position.x=0;panel.hidden=true;
     $('progress').value=0;$('status').textContent='Cruza hacia el andén';
   }
   function move(direction){
@@ -127,12 +131,23 @@ export function setup(){
     }
     if(mode==='ride'){
       ride+=dt;
-      train.position.x=T.MathUtils.smoothstep(ride,.8,3.5)*12;
       for(const [index,door] of doors.entries())door.position.x=(index===0?-1:1)*(.23+.35*Math.sin(Math.PI*T.MathUtils.clamp(ride/.85,0,1)));
-      person.position.x=T.MathUtils.lerp(col*step,train.position.x,T.MathUtils.smoothstep(ride,0,.82));
+      person.position.x=T.MathUtils.lerp(col*step,0,T.MathUtils.smoothstep(ride,0,.82));
       person.position.z=T.MathUtils.lerp(-finishRow*step,train.position.z,T.MathUtils.smoothstep(ride,0,.82));
-      person.visible=ride<.82;key.visible=ride>=2.1;
-      if(ride>=3.7){mode='arrived';$('status').textContent='Has llegado';show('La llave te espera','El tren te ha dejado en tu destino. Recoge tu llave dorada.','Recoger llave',()=>{
+      person.visible=ride<.82;
+      if(ride>=.9){
+        journey.scenery.visible=true;
+        const t=T.MathUtils.clamp((ride-.9)/(DURATION-.9),0,1);
+        const travel=.72*t+.28*T.MathUtils.smoothstep(t,0,1);
+        journey.moving.position.z=T.MathUtils.lerp(journey.z0,journey.end,travel);
+        journey.moon.position.z=journey.moving.position.z-35;
+        const sky=new T.Color(0x9b8391).lerp(new T.Color(0x253750),t);
+        scene.background.copy(sky);scene.fog.color.copy(sky);scene.fog.far=73;
+        $('status').textContent=t<.29?'Bosque de montaña':t<.68?'Viaducto del lago':t<.9?'Pueblo iluminado':'Llegando a la estación';
+        $('progress').value=t*finishRow;
+        key.position.set(3.2,1.45,journey.end-2.2);key.visible=t>.92;
+      }
+      if(ride>=DURATION){mode='arrived';$('status').textContent='Has llegado';show('La llave te espera','El tren te ha dejado en tu destino. Recoge tu llave dorada.','Recoger llave',()=>{
         mode='won';
         let saved=false;try{localStorage.setItem('adviento-prueba:adviento-key-2','1');saved=true;}catch{}
         show(saved?'¡LLAVE 2/3 OBTENIDA!':'¡Encontraste la llave!',saved?'Muy bien, bby. Solo queda una llave…':'El navegador no ha permitido guardar la llave.','Volver al calendario',()=>location.assign('../prueba.html?dia=12'));
@@ -140,10 +155,18 @@ export function setup(){
     }
     key.rotation.y=now*.0017;
     for(const [i,s] of sparks.entries()){const a=i*2.399+now*.001;const r=.65+(i%5)*.13;s.position.set(Math.cos(a)*r,Math.sin(a*1.4)*r,Math.sin(a)*r);}
-    const focusZ=mode==='ride'||mode==='arrived'||mode==='won'?-21*step:person.position.z;
-    const target=new T.Vector3((mode==='ride'||!person.visible?0:person.position.x*.27)+5,10,focusZ+9);
-    camera.position.lerp(target,1-Math.exp(-7*dt));
-    camera.lookAt(0,0,camera.position.z-10.4);
+    if(journey.scenery.visible){
+      const z=journey.moving.position.z;
+      const arrive=T.MathUtils.smoothstep(ride,DURATION-4,DURATION);
+      const target=new T.Vector3(T.MathUtils.lerp(9.7,6,arrive),T.MathUtils.lerp(5.5,4,arrive),z+7);
+      if(ride<1)camera.position.copy(target);
+      else camera.position.lerp(target,1-Math.exp(-7*dt));
+      camera.lookAt(arrive*2.7,1.05,z-4);
+    }else{
+      const target=new T.Vector3(person.position.x*.27+5,10,person.position.z+9);
+      camera.position.lerp(target,1-Math.exp(-7*dt));
+      camera.lookAt(0,0,camera.position.z-10.4);
+    }
     renderer.render(scene,camera);frame=requestAnimationFrame(tick);
   }
   function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
