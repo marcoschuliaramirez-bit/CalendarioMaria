@@ -7,7 +7,7 @@ export const step=1.6;
 export const trafficRows=[1,2,4,5,7,9,10,12,13,15,16,19,20,22,23,25,27,28,30,31,33,36,37,39,41,42,45,46];
 export const trainRows=[7,12,16,20,25,30,33,39,45];
 export const wrap=(v,min,max)=>min+((v-min)%(max-min)+(max-min))%(max-min);
-export function setup(){
+export function setup({calendarUrl, storageKey}){
   const $=id=>document.getElementById(id);
   const scene=new T.Scene();
   scene.background=new T.Color(0xbadff6);
@@ -156,8 +156,21 @@ export function setup(){
   const offsets={up:[0,1],down:[0,-1],left:[-1,0],right:[1,0]};
   let col=0,row=0,mode='intro',seconds=0,last=0,hop=0,ride=0,frame;
   let fromX=0,fromZ=0,gesture;
-  const panel=$('panel'),action=$('action');
+  const panel=$('panel'), action=$('action'), music=$('soundtrack'), musicToggle=$('musicToggle');
+  music.volume=.65;
+  musicToggle.addEventListener('click',()=>{
+    music.muted=!music.muted;
+    musicToggle.textContent=music.muted?'♫ ×':'♫';
+    musicToggle.setAttribute('aria-pressed',String(music.muted));
+    musicToggle.setAttribute('aria-label',music.muted?'Activar música':'Silenciar música');
+    if(!music.muted&&mode!=='intro'&&music.paused)music.play().catch(()=>{});
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)music.pause();
+    else if(mode!=='intro'&&!music.muted)music.play().catch(()=>{});
+  });
   function reset(){
+    if(music.paused)music.play().catch(()=>{});
     col=row=seconds=hop=ride=0;mode='play';person.position.set(0,0,0);person.visible=true;person.rotation.y=0;key.visible=false;key.position.set(0,1.25,townKeyZ);journey.scenery.visible=false;scene.background.set(0xbadff6);scene.fog.color.set(0xbadff6);scene.fog.far=60;train.position.x=0;panel.hidden=true;
     $('progress').value=0;$('status').textContent='Cruza hacia el andén';
   }
@@ -208,8 +221,8 @@ export function setup(){
       }
       if(ride>=DURATION){mode='arrived';$('status').textContent='Has llegado';show('La llave te espera','El tren te ha dejado en tu destino. Recoge tu llave dorada.','Recoger llave',()=>{
         mode='won';
-        let saved=false;try{localStorage.setItem('adviento-prueba:adviento-key-2','1');saved=true;}catch{}
-        show(saved?'¡LLAVE 2/3 OBTENIDA!':'¡Encontraste la llave!',saved?'Muy bien, bby. Solo queda una llave…':'El navegador no ha permitido guardar la llave.','Volver al calendario',()=>location.assign('../prueba.html?dia=12'));
+        let saved=false;try{localStorage.setItem(storageKey,'1');saved=true;}catch{}
+        show(saved?'¡LLAVE 2/3 OBTENIDA!':'¡Encontraste la llave!',saved?'Muy bien, bby. Solo queda una llave…':'El navegador no ha permitido guardar la llave.','Volver al calendario',()=>location.assign(calendarUrl));
       });}
     }
     key.rotation.y=now*.0017;
@@ -240,7 +253,7 @@ export function setup(){
     const dx=event.clientX-gesture[0],dy=event.clientY-gesture[1];gesture=null;
     move(Math.max(Math.abs(dx),Math.abs(dy))<20?'up':Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy<0?'up':'down');
   });
-  window.addEventListener('pagehide',event=>{if(event.persisted)return;cancelAnimationFrame(frame);scene.traverse(o=>o.geometry?.dispose());materials.forEach(m=>m.dispose());badgeMap.dispose();badgeMaterial.dispose();renderer.dispose();});
+  window.addEventListener('pagehide',event=>{music.pause();if(event.persisted)return;cancelAnimationFrame(frame);scene.traverse(o=>o.geometry?.dispose());materials.forEach(m=>m.dispose());badgeMap.dispose();badgeMaterial.dispose();renderer.dispose();});
   action.disabled=false;action.textContent='Jugar';action.onclick=reset;
   frame=requestAnimationFrame(tick);
 }
