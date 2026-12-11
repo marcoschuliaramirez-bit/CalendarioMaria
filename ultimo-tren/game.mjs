@@ -1,6 +1,6 @@
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
 
-import { DURATION, landscape } from './journey.mjs';
+import { DURATION, landscape } from './journey.mjs?v=azul-hielo-2';
 
 export const finishRow=48;
 export const step=1.6;
