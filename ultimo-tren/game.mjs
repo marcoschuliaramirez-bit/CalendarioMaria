@@ -2,10 +2,10 @@ import * as T from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.modul
 
 import { DURATION, landscape } from './journey.mjs';
 
-export const finishRow=18;
+export const finishRow=34;
 export const step=1.6;
-export const trafficRows=[1,2,4,5,7,9,10,12,13,15,16];
-export const trainRows=[7,12,16];
+export const trafficRows=[1,2,4,5,7,9,10,12,13,15,16,19,20,22,23,25,27,28,30,31,33];
+export const trainRows=[7,12,16,20,25,30,33];
 export const wrap=(v,min,max)=>min+((v-min)%(max-min)+(max-min))%(max-min);
 export function setup(){
   const $=id=>document.getElementById(id);
@@ -68,15 +68,15 @@ export function setup(){
   }
   const stop=group(scene,0,0,-finishRow*step);
   for(let x=-6;x<=6;x+=.55)box(stop,.28,.04,.11,gold,x,0,.55);
-  const train=group(scene,0,0,-19.5*step);
-  box(train,8.5,1.66,1.36,0x314763,0,.94,0);
-  box(train,8.4,.15,1.42,0xf4c59c,0,1.82,0);
-  box(train,8.5,.15,1.4,0xeeb26c,0,.7,0);
-  for(const x of [-3.3,-2.16,-1.07,1.07,2.16,3.3])box(train,.68,.38,.07,blue,x,1.23,.7);
+  const train=group(scene,0,0,-(finishRow+1.5)*step);
+  box(train,8.5,1.66,1.36,0x142137,0,.94,0);
+  box(train,8.4,.15,1.42,0x23252e,0,1.82,0);
+  box(train,8.5,.15,1.4,0xb38a4b,0,.7,0);
+  for(const x of [-3.3,-2.16,-1.07,1.07,2.16,3.3])box(train,.68,.38,.07,0xf2c57d,x,1.23,.7);
   const doors=[-1,1].map(side=>box(train,.45,1.27,.09,0x2a4666,side*.23,.78,.738));
   for(const x of [-3.95,3.95])box(train,.18,.17,.08,gold,x,.54,.73);
   const journey=landscape(T,scene,train);
-  const townKeyZ=-21*step;
+  const townKeyZ=-(finishRow+3)*step;
   const person=group(scene);
   const torso=round(person,.30,rose,0,.70,0);torso.scale.set(1,1.18,.74);
   const head=round(person,.22,0xd89676,0,1.17,0);

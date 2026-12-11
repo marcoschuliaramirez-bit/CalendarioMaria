@@ -25,7 +25,36 @@ export function landscape(T, scene, train) {
   for(const x of [-3.1,-2.36,2.36,3.1])for(const side of [-1,1]){
     const wheel=add(moving,'sphere',[.27,12,8],colors.navy,x,.26,side*.56);wheel.scale.z=.43;
   }
-  moving.rotation.y=Math.PI/2;scenery.add(moving);
+  const engine = new T.Group();
+  engine.position.x = -6.1;
+  moving.add(engine);
+  const boiler = meshEngineCylinder(.49, 2.25, 0x23252e, -.36, 1.02, 0);
+  boiler.rotation.z = Math.PI / 2;
+  box(engine, 1.03, 1.27, 1.1, colors.navy, .88, 1.03, 0);
+  box(engine, 1.18, .13, 1.24, 0x23252e, .88, 1.72, 0);
+  box(engine, 3.04, .20, 1.17, colors.navy, .01, .41, 0);
+  meshEngineCylinder(.15, .55, 0x22232c, -.88, 1.69, 0);
+  const lamp=add(engine,'sphere',[.19,12,8],colors.gold,-1.56,1.18,0,.95);
+  lamp.scale.x=.55;
+  for(const x of [-.99,-.22,.55])for(const side of [-1,1]){
+    const wheel=meshEngineCylinder(.32,.13,0x292f3e,x,.35,.55*side);
+    wheel.rotation.x=Math.PI/2;
+    const hub=add(engine,'sphere',[.085,10,7],colors.gold,x,.35,.62*side);
+    hub.scale.z=.35;
+  }
+  for(const side of [-1,1]){
+    box(engine,.34,.36,.065,0xf1c77f,.87,1.25,side*.56,.45);
+    box(engine,2.1,.035,.045,colors.gold,-.35,.67,side*.59);
+  }
+  function meshEngineCylinder(radius,height,color,x,y,z){
+    const geometry=new T.CylinderGeometry(radius,radius,height,18);
+    const material=new T.MeshStandardMaterial({color,roughness:.48});
+    const mesh=new T.Mesh(geometry,material);
+    mesh.position.set(x,y,z);
+    engine.add(mesh);
+    return mesh;
+  }
+  moving.rotation.y=-Math.PI/2;scenery.add(moving);
   for(let i=0;i<46;i++){
     const z=z0-i*5.2, lake=i>=12&&i<=30;
     box(scenery,3.7,.45,5.22,lake?colors.stone:0x53515f,0,-.29,z);
