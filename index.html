@@ -34,7 +34,12 @@ document.getElementById('modal').addEventListener('close',()=>showCircus(false))
 gifts[11] = {"title":"Día 12 · El último tren","message":"Cruza las calles y las vías hasta el andén. Tu tren te espera para llevarte a la segunda llave."};
 gifts[12] = {"title":"El horóscopo MyM 2027","message":"Elige un mes.","horoscope":true};
 const horoscopeMonths = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-const horoscopeEntries = {};
+const horoscopeEntries = {
+  "Enero": {
+    "title": "Despertar",
+    "text": "Es el comienzo de un año nuevo, el momento para empezar a llevar a cabo todos los propósitos nuevos.En nuestro caso, Reyes magos, Examenes y tu cumpleaños.\n\nAuguro para este mes de Enero, un mes movido, No estresante, si no rápido. Espero que juntos consigamos empezar el año de la manera más arreglada y apaciguadora posible.\n\nEn este mes de Enero será uno de los días más memorables de tu vida, tu cumpleaños 18 y espero que estar ahí a tu lado sea un bunen regalo.\n\nEnero Marcará lo que será el comienzo de nuestro un año, un año muy. Cambiante, en el que tendremos que aprender a sobrellevar las emociones y entrenarnos juntos."
+  }
+};
 function showHoroscope(active) {
   const panel = document.getElementById('horoscope');
   panel.hidden = !active;
@@ -52,9 +57,9 @@ function showHoroscope(active) {
     button.onclick = () => {
       for (const item of buttons.children) item.setAttribute('aria-pressed',String(item===button));
       const title = document.createElement('h3');
-      title.textContent = month;
-      const text = document.createElement('p');
       const entry = horoscopeEntries[month];
+      title.textContent = entry?.title || month;
+      const text = document.createElement('p');
       text.textContent = entry?.text || 'Próximamente';
       detail.replaceChildren(title,text);
       if (entry?.photo) {
