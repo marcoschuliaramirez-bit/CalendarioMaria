@@ -139,7 +139,7 @@ function showHoroscope(active) {
   panel.append(buttons,detail);
 }
 gifts[13] = {"title":"Día 14: Worddle","message":"El juego consiste en adivinar seis palabras secretas, una detrás de otra. En cada ronda verás cuántas letras tiene la palabra. Escribe un intento de esa longitud y pulsa «Probar». Los colores te darán pistas. Puedes hacer tantos intentos como quieras y escribir con o sin tildes. Cada acierto desbloquea la palabra siguiente.\n\nA priori parece complicado, pero cuando lo logres conseguirás jugosas recompensas.\n\n🟩 Verde: la letra está en el sitio correcto.\n🟨 Dorado: la letra está en la palabra, pero en otro sitio.\n⬜ Beige: la letra no está en la palabra o ya has encontrado todas sus apariciones.","worddle":true};
-const worddleAnswers = ['NoMandas','Abuelita','Kinder','Imaginas','Trini','Mespotámico'];
+const worddleAnswers = ['NoMandas','Abuelita','Kinder','Imaginas','Trini','Mesopotámico'];
 let worddleRound = 0;
 let worddleGuesses = [];
 const normalizeWorddle = word => word.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
