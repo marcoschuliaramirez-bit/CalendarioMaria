@@ -318,7 +318,7 @@ function showMymMuseum(active) {
   const museum = document.getElementById('mymMuseum');
   const dialog = museum.closest('dialog');
   museum.hidden = !active;
-  dialog.classList.toggle('museum-tour',active);
+  dialog.classList.toggle('museum-tour', Boolean(active));
   const view = document.getElementById('museumView');
   view.replaceChildren();
   if (!active) return;
