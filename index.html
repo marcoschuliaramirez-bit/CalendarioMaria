@@ -582,6 +582,7 @@ function showBlindChoice(active) {
   if (!active) return;
 
   const answers = [];
+  const customSteps = new Set();
   let step = 0;
   function render() {
     panel.replaceChildren();
@@ -627,11 +628,47 @@ function showBlindChoice(active) {
         const label = document.createElement('label');
         const input = document.createElement('input');
         input.type='radio';input.name='choice';input.value=choice;input.required=true;
-        input.checked=answers[step]===choice;
+        input.checked=!customSteps.has(step)&&answers[step]===choice;
         label.append(input,document.createTextNode(String.fromCharCode(65+i)+'. '+choice));
         group.append(label);
       });
-      response = () => new FormData(form).get('choice');
+      const otherLabel = document.createElement('label');
+      const other = document.createElement('input');
+      other.type='radio';other.name='choice';other.value='__other__';other.required=true;
+      other.checked=customSteps.has(step);
+      otherLabel.append(other,document.createTextNode('Otra'));
+
+      const custom = document.createElement('textarea');
+      custom.maxLength=500;
+      custom.placeholder='Escribe tu respuesta';
+      custom.setAttribute('aria-label','Tu otra respuesta');
+      if(other.checked)custom.value=answers[step]||'';
+      function updateCustom(focus) {
+        custom.hidden=!other.checked;
+        custom.disabled=!other.checked;
+        custom.required=other.checked;
+        if(other.checked&&focus)custom.focus();
+      }
+      group.addEventListener('change',event=>{
+        if(event.target.name==='choice')updateCustom(true);
+      });
+      custom.addEventListener('input',()=>custom.setCustomValidity(''));
+      group.append(otherLabel,custom);
+      updateCustom(false);
+      response = () => {
+        if(!other.checked) {
+          customSteps.delete(step);
+          return new FormData(form).get('choice');
+        }
+        const value=custom.value.trim();
+        if(!value) {
+          custom.setCustomValidity('Escribe tu respuesta.');
+          custom.reportValidity();
+          return '';
+        }
+        customSteps.add(step);
+        return value;
+      };
     } else {
       const area = document.createElement('textarea');
       area.required=true;area.maxLength=500;area.value=answers[step]||'';
