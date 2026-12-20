@@ -40,7 +40,7 @@ const places=[
 const dialog=document.getElementById('memory'),cards=document.getElementById('cards');
 const seen=new Set();let selected=0,map,layer;
 const $=id=>document.getElementById(id);
-$('back').href=official?'../index.html?dia=21':'../prueba.html?dia=21';
+$('back').href=official?'../index.html?dia=21&v=21-nuestro-mapa':'../prueba.html?dia=21&v=21-nuestro-mapa';
 function openMemory(index){selected=(index+places.length)%places.length;const p=places[selected];$('photo').src='photos/'+p.id+'.jpg';$('title').textContent=p.name;$('where').textContent=p.city;seen.add(p.id);$('counter').textContent=seen.size+' de '+places.length+' recuerdos descubiertos';$('bar').style.width=100*seen.size/places.length+'%';$('final').hidden=seen.size!==places.length;document.querySelector('[data-id="'+p.id+'"]').classList.add('seen');document.querySelector('[data-id="'+p.id+'"] span:last-child').textContent='♥';if(map)renderMarkers();if(!dialog.open)dialog.showModal();}
 places.forEach((p,i)=>{const b=document.createElement('button');b.className='memory';b.dataset.id=p.id;b.innerHTML='<span>'+p.name+'<small>'+p.city+'</small></span><span>♡</span>';b.onclick=()=>openMemory(i);cards.append(b)});
 $('close').onclick=()=>dialog.close();$('prev').onclick=()=>openMemory(selected-1);$('next').onclick=()=>openMemory(selected+1);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
