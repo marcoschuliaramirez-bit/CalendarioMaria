@@ -16,8 +16,8 @@ body{background:radial-gradient(ellipse at 50% 0%,#303b4c 0%,#142137 55%);color:
 <script>const official=new URLSearchParams(location.search).get('modo')==='oficial';if(official&&Date.now()<Date.UTC(2026,11,21)-3600000)location.replace('../index.html?dia=21');</script>
 <main>
 <div class="top"><a class="back" id="back" href="../prueba.html?dia=21">‹ Volver al calendario</a><span class="eyebrow">21 diciembre · MyM ♡</span></div>
-<h1>El mapa de <em>nosotros.</em></h1>
-<p class="intro">Hola bby. Hay lugares que para el mundo son solo un punto en el mapa, pero para nosotros guardan un recuerdo. Toca cada corazón para descubrirlo.</p>
+<h1>Nuestro <em>mapa.</em></h1>
+<p class="intro">Este mapa marca los puntitos en nuestros sitios importantes. Esperemos que de aquí a unos años los puntitos llenen todo el mapa. Te amo.</p>
 <div class="mapcard"><div id="map" aria-label="Mapa interactivo de recuerdos"><div class="fallback" id="fallback">Cargando el mapa… Puedes abrir todos los recuerdos desde la lista.</div></div><nav id="regions" aria-label="Explorar zonas"><button data-area="all" aria-pressed="true">Todos</button><button data-area="torrent" aria-pressed="false">Torrent y alrededores</button><button data-area="valencia" aria-pressed="false">València</button><button data-area="cullera" aria-pressed="false">Cullera</button><button data-area="italia" aria-pressed="false">Italia</button></nav></div>
 <div class="foot"><span id="counter" aria-live="polite">0 de 9 recuerdos descubiertos</span><div class="progress"><i id="bar" style="width:0"></i></div></div>
 <div class="cards" id="cards"></div>
