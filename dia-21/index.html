@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Día 21 · Nuestro mapa</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#332624;background:#f8f2e8;font:16px/1.5 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:20px 20px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.back{color:#7b3b40;text-decoration:none;font-size:13px;font-weight:650}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.24em;color:#9e4b54}h1{font:normal clamp(40px,7vw,72px)/1.03 Georgia,serif;letter-spacing:-.05em;margin:19px 0 8px}h1 em{color:#a34854}.intro{margin:0 0 18px;color:#705b54;max-width:520px}.mapcard{border:1px solid #e4d7c8;border-radius:22px;overflow:hidden;background:#e1e9e3;box-shadow:0 16px 50px #60443214;position:relative}#map{height:clamp(380px,58vh,600px);width:100%;background:#dce7df}nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:#fffaf2;border-top:1px solid #e4d7c8}button{font:inherit;cursor:pointer}nav button{background:#eee3d7;border:0;border-radius:99px;color:#594640;padding:9px 14px;font-size:13px}nav button[aria-pressed=true]{background:#923f4c;color:white}.point{display:grid;place-items:center;background:#a54857;color:#fff;border:3px solid #fff9ef;width:36px;height:36px;border-radius:50%;box-shadow:0 4px 14px #48242455;font-size:19px}.point.visited{background:#628478}.point.group{font-size:13px;font-weight:bold;background:#a54857}.leaflet-div-icon{background:transparent;border:0}.foot{display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;color:#78645c;font-size:13px}.progress{height:5px;background:#e4d7c8;border-radius:8px;overflow:hidden;flex:1;margin-left:20px;max-width:180px}.progress i{height:100%;display:block;background:#a54857;transition:width .3s}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px}.memory{border:1px solid #ebded2;background:#fffaf2;padding:11px 13px;border-radius:12px;text-align:left;color:#493630;display:flex;align-items:center;justify-content:space-between;gap:10px}.memory small{display:block;color:#9a8175;font-size:11px}.memory span:last-child{color:#a54857}.memory.seen span:last-child{color:#628478}dialog{border:none;background:#fffaf2;color:#332624;padding:0;width:min(92vw,540px);max-height:90dvh;border-radius:20px;box-shadow:0 15px 70px #30242577;overflow:auto}dialog::backdrop{background:#231a1bcc;backdrop-filter:blur(4px)}.photo-wrap{background:#251e1d;display:grid;place-items:center;min-height:130px}.photo-wrap img{display:block;width:100%;max-height:57dvh;object-fit:contain}.caption{padding:18px 22px 22px}.caption h2{font:normal 30px Georgia,serif;margin:3px 0 8px}.close{position:absolute;top:10px;right:10px;width:42px;height:42px;border:0;border-radius:50%;background:#fffaf2;color:#713641;font-size:23px}.dialognav{display:flex;justify-content:space-between;gap:8px}.dialognav button{border:0;background:#eadbcf;color:#783b43;border-radius:18px;padding:8px 14px;font-size:13px}.final{margin:20px 0 0;text-align:center;color:#a54857;font-family:Georgia,serif;font-size:23px}.fallback{display:grid;place-items:center;text-align:center;padding:20px;color:#826458}.fallback[hidden]{display:none}@media(max-width:550px){main{padding:16px 12px 25px}.cards{grid-template-columns:1fr 1fr}.memory{font-size:13px;padding:10px}#map{height:50dvh;min-height:340px}nav button{padding:8px 10px}.caption{padding:15px}.top{padding:0 4px}}
+</style>
+</head>
+<body>
+<script>const official=new URLSearchParams(location.search).get('modo')==='oficial';if(official&&Date.now()<Date.UTC(2026,11,21)-3600000)location.replace('../index.html?dia=21');</script>
+<main>
+<div class="top"><a class="back" id="back" href="../prueba.html?dia=21">‹ Volver al calendario</a><span class="eyebrow">21 diciembre · MyM ♡</span></div>
+<h1>El mapa de <em>nosotros.</em></h1>
+<p class="intro">Hola bby. Hay lugares que para el mundo son solo un punto en el mapa, pero para nosotros guardan un recuerdo. Toca cada corazón para descubrirlo.</p>
+<div class="mapcard"><div id="map" aria-label="Mapa interactivo de recuerdos"><div class="fallback" id="fallback">Cargando el mapa… Puedes abrir todos los recuerdos desde la lista.</div></div><nav id="regions" aria-label="Explorar zonas"><button data-area="all" aria-pressed="true">Todos</button><button data-area="torrent" aria-pressed="false">Torrent y alrededores</button><button data-area="valencia" aria-pressed="false">València</button><button data-area="cullera" aria-pressed="false">Cullera</button><button data-area="italia" aria-pressed="false">Italia</button></nav></div>
+<div class="foot"><span id="counter" aria-live="polite">0 de 9 recuerdos descubiertos</span><div class="progress"><i id="bar" style="width:0"></i></div></div>
+<div class="cards" id="cards"></div>
+<p class="final" id="final" hidden>Y todavía nos queda tantísimo mundo por descubrir juntos. ♡</p>
+</main>
+<dialog id="memory"><button class="close" id="close" aria-label="Cerrar foto">×</button><div class="photo-wrap"><img id="photo" alt="Nuestro recuerdo juntos"></div><div class="caption"><div class="eyebrow" id="where"></div><h2 id="title"></h2><div class="dialognav"><button id="prev">‹ Anterior</button><button id="next">Siguiente ›</button></div></div></dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const places=[
+{id:'7134',name:'El Vedat',city:'Torrent',area:'torrent',lat:39.42886,lng:-0.48313},
+{id:'7135',name:'Las Américas',city:'Torrent',area:'torrent',lat:39.42694,lng:-0.48219},
+{id:'7136',name:'Ramón y Cajal',city:'Torrent · zona aproximada',area:'torrent',lat:39.432,lng:-0.476},
+{id:'7151',name:'El Vedat',city:'Torrent · zona aproximada',area:'torrent',lat:39.42366,lng:-0.49309},
+{id:'7149',name:'Calicanto',city:'València · zona aproximada',area:'torrent',lat:39.4443,lng:-0.633789},
+{id:'7138',name:'El Corte Inglés',city:'València · Pintor Sorolla',area:'valencia',lat:39.47084,lng:-0.37127},
+{id:'7137',name:'El Racó',city:'Cullera · zona de Nereidas',area:'cullera',lat:39.18,lng:-0.2318},
+{id:'7147',name:'Florencia',city:'Italia · Piazza della Signoria',area:'italia',lat:43.76972,lng:11.25556},
+{id:'7148',name:'Venecia',city:'Italia · Piazzale Roma',area:'italia',lat:45.43799,lng:12.31876}
+];
+const dialog=document.getElementById('memory'),cards=document.getElementById('cards');
+const seen=new Set();let selected=0,map,layer;
+const $=id=>document.getElementById(id);
+$('back').href=official?'../index.html?dia=21':'../prueba.html?dia=21';
+function openMemory(index){selected=(index+places.length)%places.length;const p=places[selected];$('photo').src='photos/'+p.id+'.jpg';$('title').textContent=p.name;$('where').textContent=p.city;seen.add(p.id);$('counter').textContent=seen.size+' de '+places.length+' recuerdos descubiertos';$('bar').style.width=100*seen.size/places.length+'%';$('final').hidden=seen.size!==places.length;document.querySelector('[data-id="'+p.id+'"]').classList.add('seen');document.querySelector('[data-id="'+p.id+'"] span:last-child').textContent='♥';if(map)renderMarkers();if(!dialog.open)dialog.showModal();}
+places.forEach((p,i)=>{const b=document.createElement('button');b.className='memory';b.dataset.id=p.id;b.innerHTML='<span>'+p.name+'<small>'+p.city+'</small></span><span>♡</span>';b.onclick=()=>openMemory(i);cards.append(b)});
+$('close').onclick=()=>dialog.close();$('prev').onclick=()=>openMemory(selected-1);$('next').onclick=()=>openMemory(selected+1);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+function fit(area){if(!map)return;const visible=places.filter(p=>area==='all'||p.area===area);if(visible.length===1){const p=visible[0];map.flyTo([p.lat,p.lng],14);return}map.fitBounds(visible.map(p=>[p.lat,p.lng]),{padding:[50,50],maxZoom:14,animate:true})}
+function renderMarkers(){if(!map)return;layer.clearLayers();const groups=[];const zoom=map.getZoom();places.forEach((p,i)=>{const xy=map.project([p.lat,p.lng],zoom);const group=groups.find(g=>g.xy.distanceTo(xy)<43);if(group)group.indices.push(i);else groups.push({xy,indices:[i]})});groups.forEach(g=>{const indexes=g.indices,first=places[indexes[0]],group=indexes.length>1;const marker=L.marker([first.lat,first.lng],{icon:L.divIcon({className:'leaflet-div-icon',html:'<div class="point '+(group?'group':seen.has(first.id)?'visited':'')+'">'+(group?indexes.length:'♥')+'</div>',iconSize:[36,36],iconAnchor:[18,18]}),title:group?indexes.length+' recuerdos':first.name,keyboard:true});marker.on('click',()=>{if(!group){openMemory(indexes[0]);return}map.fitBounds(indexes.map(i=>[places[i].lat,places[i].lng]),{padding:[70,70],maxZoom:17})});marker.addTo(layer)})}
+document.querySelectorAll('#regions button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#regions button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));fit(b.dataset.area)});
+if(window.L){$('fallback').hidden=true;map=L.map('map',{minZoom:3,maxZoom:19,scrollWheelZoom:true});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);layer=L.layerGroup().addTo(map);map.on('zoomend',renderMarkers);fit('all');renderMarkers()}else{$('fallback').textContent='El mapa no se ha podido cargar. Toca cualquier lugar de la lista para abrir su foto.'}
+</script>
+</body>
+</html>
