@@ -13,28 +13,196 @@
 <script>
 const params=new URLSearchParams(location.search),official=params.get('modo')==='oficial';
 if(official&&Date.now()<Date.UTC(2026,11,22)-3600000)location.replace('../index.html?dia=22');
-document.getElementById('back').href=official?'../index.html?dia=22&v=expediente22':'../prueba.html?dia=22&v=expediente22';
+document.getElementById('back').href=official?'../index.html?dia=22&v=codigos-caso22':'../prueba.html?dia=22&v=codigos-caso22';
 const scenes=[
-{place:'La Torre de Torrent',desc:'Una caja de metal está cerrada junto a la plaza. En su interior hay una nota y una tira de papel cortada.',puzzles:[
-{type:'Mensaje 01 · Al revés',text:'El primer mensaje está escrito de derecha a izquierda. Recupera la palabra del Wordle que aparece.',cipher:'S A D N A M O N',answer:'NOMANDAS',hints:['Lee las letras desde la derecha.','Empieza por NO y termina por MANDAS.','La palabra es NOMANDAS.']},
-{type:'Mensaje 02 · Código de números',text:'En el reverso de la caja aparece una clave. A=1, B=2, C=3… Z=26. Escribe la palabra que forman los números.',cipher:'3 · 15 · 18 · 1 · 26 · 15 · 14',answer:'CORAZON',hints:['3 es C, 15 es O.','Las primeras cuatro letras son CORA.','La palabra es CORAZÓN.']}],proof:'Inventario de Marcos: falta un corazón. No hay objetos materiales desaparecidos.',letter:'M',extract:'NOMANDAS · letra 3 = M'},
-{place:'Mercado Central',desc:'Entre las cajas vacías aparece un sobre marcado con un sol y una columna de palabras.',puzzles:[
-{type:'Mensaje 03 · Acróstico',text:'Las primeras letras de cada línea forman otra de las palabras del Wordle.',cipher:'Ayer\nBrilló\nUna\nEstrella.\nLa\nIlusión\nTodavía\nAcompaña.',answer:'ABUELITA',hints:['Mira solo el inicio de cada línea.','Las primeras cuatro letras son ABUE.','La palabra es ABUELITA.']},
-{type:'Mensaje 04 · Desplazamiento',text:'Alguien adelantó cada letra tres posiciones en el abecedario sin Ñ. Retrocede tres lugares para leerlo.',cipher:'V L Q   Y L R O H Q F L D',answer:'SINVIOLENCIA',hints:['V retrocede a S. L retrocede a I.','La primera palabra es SIN.','El mensaje es SIN VIOLENCIA.']}],proof:'Informe de la escena: la desaparición fue voluntaria. No había señales de violencia ni daños.',letter:'A',extract:'ABUELITA · letra 1 = A'},
-{place:'Parc Central',desc:'Una cinta de papel se encuentra bajo un banco. Está dividida en seis piezas numeradas.',puzzles:[
-{type:'Mensaje 05 · Orden de las piezas',text:'Coloca las piezas en orden ascendente de número y lee la palabra del Wordle.',cipher:'4:D   1:K   6:R\n2:I   5:E   3:N',answer:'KINDER',hints:['Empieza por la pieza 1: K.','Sigue por I, N, D.','La palabra es KINDER.']},
-{type:'Mensaje 06 · Letras alternas',text:'El mensaje contiene letras de relleno. Lee la primera, salta una, lee la siguiente, y así hasta el final.',cipher:'CxOxNxFxIxAxNxZxA',answer:'CONFIANZA',hints:['Ignora todas las x minúsculas.','Empieza por CONFI.','La palabra es CONFIANZA.']}],proof:'Declaración de Marcos: quien se llevó el corazón tenía toda su confianza. No fue necesaria ninguna llave.',letter:'R',extract:'KINDER · letra 6 = R'},
-{place:'Las Américas',desc:'Un recibo excepcional guarda una anotación en clave y un registro de movimientos.',puzzles:[
-{type:'Mensaje 07 · Espejo alfabético',text:'El abecedario está reflejado: A=Z, B=Y, C=X… Usa el reflejo para recuperar la cuarta palabra del Wordle.',cipher:'R N Z T R M Z H',answer:'IMAGINAS',hints:['R corresponde a I y N a M.','La primera mitad es IMAG.','La palabra es IMAGINAS.']},
-{type:'Mensaje 08 · Cronología',text:'Ordena estas siete marcas del más antiguo al más reciente. Escribe las letras de cada registro.',cipher:'22:14 [I]  ·  21:51 [S]\n22:04 [N]  ·  21:57 [O]\n22:22 [S]  ·  22:10 [R]\n22:28 [A]',answer:'SONRISA',hints:['Primera marca: 21:51 = S.','El primer tramo dice SONR.','El resultado es SONRISA.']}],proof:'Una cámara confirma que Marcos sonreía mientras se producía la desaparición. El registro no muestra una huida.',letter:'I',extract:'IMAGINAS · letra 1 = I'},
-{place:'Avinguda al Vedat',desc:'Una tarjeta de transporte contiene símbolos de puntos y rayas. Al dorso, una orden con tres palabras tachadas.',puzzles:[
-{type:'Mensaje 09 · Morse',text:'Cada grupo de puntos y rayas representa una letra. Descifra la quinta palabra del Wordle. Tabla: T=−, R=·−·, I=··, N=−·.',cipher:'−  /  ·−·  /  ··  /  −·  /  ··',answer:'TRINI',hints:['Usa la tabla y lee cada grupo.','Los tres primeros grupos dicen TRI.','La palabra es TRINI.']},
-{type:'Mensaje 10 · El tachado',text:'La instrucción advierte: «Elimina todas las palabras que contengan la letra X». Lee las que sobreviven en orden.',cipher:'LA · TAXI · HUELLA · EXTERIOR · ES · EXTRAÑA · PROPIA',answer:'LAHUELLAESPROPIA',hints:['TAXI contiene X y se elimina.','Conserva LA, HUELLA y ES.','El mensaje es LA HUELLA ES PROPIA.']}],proof:'Parte de laboratorio: la huella no pertenece a ninguna persona externa a la investigación. Coincide con la registrada al iniciar el expediente.',letter:'♡',extract:'TRINI · sello de autenticidad: ♡'},
-{place:'El Vedat',desc:'El último sobre está en un mirador. Contiene un cifrado largo y el registro de acceso original.',puzzles:[
-{type:'Mensaje 11 · Transposición',text:'El texto está dividido en dos columnas de seis letras. Alterna izquierda, derecha, izquierda, derecha… leyendo cada columna de arriba abajo. Recupera la última palabra del Wordle.',cipher:'M S P T M C\nE O O A I O',answer:'MESOPOTAMICO',hints:['Combina M con E, luego S con O.','Empieza por MESOPO.','La palabra es MESOPOTÁMICO.']},
-{type:'Mensaje 12 · Registro final',text:'Las letras de las posiciones 2, 4, 6, 8 y 10 forman el código de acceso a la última prueba.',cipher:'X M P A Z R H I Q A',answer:'MARIA',hints:['Cuenta desde 1 y usa solo las posiciones pares.','Las tres primeras letras son MAR.','El código es MARÍA.']}],proof:'La credencial de acceso a la última escena es la misma que utiliza la detective. El expediente se abrió con sus iniciales: M. A.',letter:'A',extract:'MESOPOTÁMICO · letra 8 = A'}
+  {
+    "place": "La Torre de Torrent",
+    "desc": "Una caja de metal está cerrada junto a la plaza. En su interior hay una nota y una tira de papel cortada.",
+    "puzzles": [
+      {
+        "type": "Mensaje 01 · Al revés",
+        "text": "El primer mensaje está escrito de derecha a izquierda. Descifra la palabra que clasifica el expediente.",
+        "cipher": "O I R E T S I M",
+        "answer": "MISTERIO",
+        "hints": [
+          "Lee las letras desde la derecha.",
+          "Empieza por MIS.",
+          "La palabra es MISTERIO."
+        ]
+      },
+      {
+        "type": "Mensaje 02 · Código de números",
+        "text": "En el reverso de la caja aparece una clave. A=1, B=2, C=3… Z=26. Descifra cómo se denomina lo robado.",
+        "cipher": "2 · 15 · 20 · 9 · 14",
+        "answer": "BOTIN",
+        "hints": [
+          "2 es B, 15 es O.",
+          "Las primeras tres letras son BOT.",
+          "La palabra es BOTÍN."
+        ]
+      }
+    ],
+    "proof": "Inventario de Marcos: falta un corazón. No hay objetos materiales desaparecidos.",
+    "letter": "M",
+    "extract": "MISTERIO · letra 1 = M"
+  },
+  {
+    "place": "Mercado Central",
+    "desc": "Entre las cajas vacías aparece un sobre marcado con un sol y una columna de palabras.",
+    "puzzles": [
+      {
+        "type": "Mensaje 03 · Acróstico",
+        "text": "Las primeras letras de cada línea forman un término que se utiliza en las investigaciones.",
+        "cipher": "Cerraron el mercado.\nOcurrió al caer la noche.\nAlguien evitó las cámaras.\nRevisamos las entradas.\nTodas quedaron intactas.\nApenas hubo movimiento.\nDudamos del registro.\nAhora debemos comprobarlo.",
+        "answer": "COARTADA",
+        "hints": [
+          "Mira solo el inicio de cada línea.",
+          "Las primeras cuatro letras son COAR.",
+          "La palabra es COARTADA."
+        ]
+      },
+      {
+        "type": "Mensaje 04 · Desplazamiento",
+        "text": "Alguien adelantó cada letra tres posiciones en el abecedario sin Ñ. Retrocede tres lugares para leer cómo se produjo la entrada.",
+        "cipher": "V L Q   I R U C D U",
+        "answer": "SINFORZAR",
+        "hints": [
+          "V retrocede a S. L retrocede a I.",
+          "La primera palabra es SIN.",
+          "El mensaje es SIN FORZAR."
+        ]
+      }
+    ],
+    "proof": "Informe de la escena: la desaparición fue voluntaria. No había señales de violencia ni daños.",
+    "letter": "A",
+    "extract": "COARTADA · letra 3 = A"
+  },
+  {
+    "place": "Parc Central",
+    "desc": "Una cinta de papel se encuentra bajo un banco. Está dividida en seis piezas numeradas.",
+    "puzzles": [
+      {
+        "type": "Mensaje 05 · Orden de las piezas",
+        "text": "Coloca las piezas en orden ascendente de número y lee lo que los investigadores buscan.",
+        "cipher": "4:T   1:R   6:O\n2:A   5:R   3:S",
+        "answer": "RASTRO",
+        "hints": [
+          "Empieza por la pieza 1: R.",
+          "Sigue por A, S, T.",
+          "La palabra es RASTRO."
+        ]
+      },
+      {
+        "type": "Mensaje 06 · Letras alternas",
+        "text": "El mensaje contiene letras de relleno. Lee la primera, salta una, lee la siguiente, y así hasta el final.",
+        "cipher": "CxOxNxSxExNxTxIxMxIxExNxTxO",
+        "answer": "CONSENTIMIENTO",
+        "hints": [
+          "Ignora las x minúsculas.",
+          "Empieza por CONSENTI.",
+          "La palabra es CONSENTIMIENTO."
+        ]
+      }
+    ],
+    "proof": "Declaración de Marcos: quien se llevó el corazón tenía toda su confianza. No fue necesaria ninguna llave.",
+    "letter": "R",
+    "extract": "RASTRO · letra 1 = R"
+  },
+  {
+    "place": "Las Américas",
+    "desc": "Un recibo excepcional guarda una anotación en clave y un registro de movimientos.",
+    "puzzles": [
+      {
+        "type": "Mensaje 07 · Espejo alfabético",
+        "text": "El abecedario está reflejado: A=Z, B=Y, C=X… Usa el reflejo para recuperar el nombre de una señal que puede orientar una investigación.",
+        "cipher": "R M W R X R L",
+        "answer": "INDICIO",
+        "hints": [
+          "R corresponde a I y M a N.",
+          "La primera mitad es INDI.",
+          "La palabra es INDICIO."
+        ]
+      },
+      {
+        "type": "Mensaje 08 · Cronología",
+        "text": "Ordena estas siete marcas del más antiguo al más reciente. Escribe las letras de cada registro.",
+        "cipher": "22:14 [R]  ·  21:51 [A]\n22:04 [E]  ·  21:57 [L]\n22:22 [I]  ·  22:10 [G]\n22:28 [A]",
+        "answer": "ALEGRIA",
+        "hints": [
+          "Primera marca: 21:51 = A.",
+          "El primer tramo dice ALEG.",
+          "El resultado es ALEGRÍA."
+        ]
+      }
+    ],
+    "proof": "Una cámara confirma que Marcos sonreía mientras se producía la desaparición. El registro no muestra una huida.",
+    "letter": "I",
+    "extract": "INDICIO · letra 1 = I"
+  },
+  {
+    "place": "Avinguda al Vedat",
+    "desc": "Una tarjeta de transporte contiene símbolos de puntos y rayas. Al dorso, una orden con tres palabras tachadas.",
+    "puzzles": [
+      {
+        "type": "Mensaje 09 · Morse",
+        "text": "Cada grupo de puntos y rayas representa una letra. Descifra el elemento que autentifica el documento. Tabla: S=···, E=·, L=·−··, O=−−−.",
+        "cipher": "··· / · / ·−·· / ·−·· / −−−",
+        "answer": "SELLO",
+        "hints": [
+          "Usa la tabla y lee cada grupo.",
+          "Los tres primeros grupos dicen SEL.",
+          "La palabra es SELLO."
+        ]
+      },
+      {
+        "type": "Mensaje 10 · El tachado",
+        "text": "Elimina todas las palabras que contengan la letra X. Lee las que sobreviven en orden.",
+        "cipher": "TAXI · HUELLA · EXTERIOR · INTERNA · EXTRAÑA",
+        "answer": "HUELLAINTERNA",
+        "hints": [
+          "TAXI contiene X y se elimina.",
+          "Conserva HUELLA y luego la palabra sin X.",
+          "El mensaje es HUELLA INTERNA."
+        ]
+      }
+    ],
+    "proof": "Parte de laboratorio: la huella no pertenece a ninguna persona externa a la investigación. Coincide con la registrada al iniciar el expediente.",
+    "letter": "♡",
+    "extract": "SELLO · sello de autenticidad: ♡"
+  },
+  {
+    "place": "El Vedat",
+    "desc": "El último sobre está en un mirador. Contiene un cifrado largo y el registro de acceso original.",
+    "puzzles": [
+      {
+        "type": "Mensaje 11 · Transposición",
+        "text": "Lee una letra de la fila superior y una de la inferior, alternando hasta terminar. Así sabrás el estado de la huella.",
+        "cipher": "I E T F C D\nD N I I A A",
+        "answer": "IDENTIFICADA",
+        "hints": [
+          "Combina I con D, luego E con N.",
+          "Empieza por IDENTI.",
+          "La palabra es IDENTIFICADA."
+        ]
+      },
+      {
+        "type": "Mensaje 12 · Registro final",
+        "text": "Las letras de las posiciones pares forman el código de acceso a la última prueba.",
+        "cipher": "X D P E Z T H E Q C B T K I W V Y E",
+        "answer": "DETECTIVE",
+        "hints": [
+          "Cuenta desde 1 y usa solo las posiciones pares.",
+          "Las tres primeras letras son DET.",
+          "El código es DETECTIVE."
+        ]
+      }
+    ],
+    "proof": "La credencial de acceso a la última escena es la misma que utiliza la detective. El registro confirma que la persona que abrió el expediente también estuvo presente cuando desapareció el corazón.",
+    "letter": "A",
+    "extract": "IDENTIFICADA · letra 10 = A"
+  }
 ];
-const storageKey='mym-case22-'+(official?'oficial':'prueba'),$=id=>document.getElementById(id);
+const storageKey='mym-case22-v2-'+(official?'oficial':'prueba'),$=id=>document.getElementById(id);
 let state={scene:0,puzzle:0,attempts:0,hints:0,proofs:[],solved:false};
 try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&Array.isArray(saved.proofs))state={...state,...saved};}catch{}
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
